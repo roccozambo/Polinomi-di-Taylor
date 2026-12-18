@@ -1,0 +1,319 @@
+/* Reset e tipografia di base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  color: #1e293b;
+  background-color: #f8fafc;
+}
+
+/* Barra superiore */
+.top-bar {
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 3px solid #3b82f6;
+}
+
+.top-bar h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.top-bar .subtitle {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* Layout Split-Screen */
+.split-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Due colonne uguali */
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  align-items: start;
+}
+
+/* Colonna sinistra (Testo) */
+.narrative-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-bottom: 10rem; /* Spazio extra per permettere lo scroll completo */
+}
+
+.step-card {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.step-card h2 {
+  font-size: 1.35rem;
+  color: #0f172a;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 0.5rem;
+}
+
+.step-card p {
+  margin-bottom: 1rem;
+}
+
+.control-box {
+  background-color: #eff6ff;
+  border-left: 4px solid #3b82f6;
+  padding: 1rem;
+  border-radius: 6px;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Colonna destra (Grafico fisso) */
+.visual-column {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+.canvas-wrapper {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-header, .canvas-footer {
+  padding: 0.85rem 1.25rem;
+  background-color: #f1f5f9;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.canvas-header {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.canvas-footer {
+  border-top: 1px solid #e2e8f0;
+  font-family: monospace;
+}
+
+/* Segnaposto per il grafico (verrà sostituito dal canvas/SVG nella Fase 2) */
+.board-placeholder {
+  width: 100%;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Adattamento per schermi piccoli (Tablet / Smartphone) */
+@media (max-width: 900px) {
+  .split-container {
+    grid-template-columns: 1fr; /* Una sola colonna */
+  }
+  
+  .visual-column {
+    position: relative;
+    top: 0;
+    order: -1; /* Porta il grafico in alto su mobile */
+  }
+  
+  .board-placeholder {
+    height: 320px;
+  }
+}
+
+/* Pulsanti + e - per il grado del polinomio */
+.stepper-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.step-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.step-btn:hover:not(:disabled) {
+  background-color: #3b82f6;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+.step-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.degree-badge {
+  font-weight: 600;
+  min-width: 75px;
+  text-align: center;
+  color: #1e293b;
+}
+/* Riquadro formula esplicita del polinomio */
+.formula-display {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background-color: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  font-family: "Cambria Math", "Times New Roman", serif;
+  font-size: 1.05rem;
+  color: #1e3a8a;
+  overflow-x: auto;
+}
+
+/* Lista limiti notevoli */
+.limits-list {
+  margin-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Schede esercizi a scomparsa (<details>) */
+.exercise-accordion {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-top: 0.85rem;
+  background-color: #f8fafc;
+  overflow: hidden;
+}
+
+.exercise-accordion summary {
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  background-color: #f1f5f9;
+  transition: background-color 0.15s;
+}
+
+.exercise-accordion summary:hover {
+  background-color: #e2e8f0;
+}
+
+.exercise-body {
+  padding: 1rem;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+}
+/* Menu a tendina selezione funzione */
+.func-select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+/* Stili per il Quiz Interattivo */
+.quiz-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1rem;
+  background-color: #f8fafc;
+}
+
+.quiz-question {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: #0f172a;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quiz-opt-btn {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  cursor: pointer;
+  font-size: 0.92rem;
+  transition: all 0.15s;
+}
+
+.quiz-opt-btn:hover:not(:disabled) {
+  background-color: #eff6ff;
+  border-color: #3b82f6;
+}
+
+.quiz-opt-btn.correct {
+  background-color: #dcfce7;
+  border-color: #16a34a;
+  color: #14532d;
+  font-weight: 600;
+}
+
+.quiz-opt-btn.wrong {
+  background-color: #fee2e2;
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+.quiz-feedback {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  display: none;
+}
+
+.quiz-feedback.show {
+  display: block;
+  background-color: #f1f5f9;
+  border-left: 3px solid #3b82f6;
+  color: #334155;
+}
+.visual-column {
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
