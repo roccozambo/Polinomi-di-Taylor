@@ -288,12 +288,12 @@ document.addEventListener('DOMContentLoaded', () => {
       targetCtx.arc(pointX, pointApproxY, 4.5, 0, Math.PI * 2);
       targetCtx.fill();
 
-      const absError = Math.abs(exactY - approxY);
-      const relError = Math.abs(exactY) > 1e-6 ? (absError / Math.abs(exactY)) * 100 : 0;
-      readoutElement.innerHTML = `x = <strong>${evalX.toFixed(2)}</strong> | f(x) = <strong>${exactY.toFixed(4)}</strong> | P<sub>${degree}</sub>(x) = <strong>${approxY.toFixed(4)}</strong> | Err.: <strong>${absError.toFixed(4)}</strong> (${relError.toFixed(1)}%)`;
+          const absError = Math.abs(exactY - approxY);
+      readoutElement.innerHTML = `x = <strong>${evalX.toFixed(2)}</strong> | f(x) = <strong>${exactY.toFixed(4)}</strong> | P<sub>${degree}</sub>(x) = <strong>${approxY.toFixed(4)}</strong> | Errore ass.: <strong>${absError.toFixed(4)}</strong>`;
     } else {
       readoutElement.innerHTML = `x = <strong>${evalX.toFixed(2)}</strong> — Fuori dominio per ln(1+x)`;
     }
+
   }
 
   function drawAllGraphs() {
